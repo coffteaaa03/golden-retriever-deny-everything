@@ -15,6 +15,8 @@ ASSET = os.path.join(HERE, "entry.png")
 
 
 def main() -> None:
+    if not os.path.isfile(ASSET):
+        raise SystemExit(f"missing entry image asset: {ASSET}")
     size = os.path.getsize(ASSET)
     assert 0 < size <= 1024 * 1024, "entry image must be at most 1 MiB"
     with open(ASSET, "rb") as f:
